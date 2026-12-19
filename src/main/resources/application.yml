@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mini-mall
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/mini_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:mall}
+    password: ${DB_PASSWORD:Mall@2026dev}
+    hikari:
+      pool-name: mini-mall-pool
+      maximum-pool-size: 20
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+
+  web:
+    resources:
+      cache:
+        period: 0
+
+app:
+  jwt:
+    # 生产环境请通过环境变量 JWT_SECRET 覆盖
+    secret: ${JWT_SECRET:mini-mall-dev-secret-change-me-in-production-2026}
+    expire-hours: 24
+
+logging:
+  level:
+    root: warn
+    com.minimall: info

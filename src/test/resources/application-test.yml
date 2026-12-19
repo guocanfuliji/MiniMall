@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:minimall_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=20000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      pool-name: mini-mall-test-pool
+      maximum-pool-size: 40
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+
+logging:
+  level:
+    root: warn
+    com.minimall: info
